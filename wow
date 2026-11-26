@@ -1,0 +1,457 @@
+RESET = "\033[0m"
+BOLD = "\033[1m"
+CYAN = "\033[96m"
+GREEN = "\033[92m"
+YELLOW = "\033[93m"
+RED = "\033[91m"
+MAGENTA = "\033[95m"
+
+first_running = True
+
+while first_running:
+    # === Prelims, Midterms and Finals Selection ===
+    print("\n" + "=" * 50)
+    print(f"     {BOLD}{CYAN}(CHOOSE: PRELIMS, MIDTERMS OR FINALS?){RESET}")
+    print("=" * 50)
+    print(f"{GREEN}[1] Prelims   |")
+    print("[2] Midterms  |")
+    print(f"[3] Finals    |{RESET}")
+    print(f"{RED}[4] Exit      |{RESET} ")
+    print(f"{CYAN}-{RESET}" * 50)
+
+    choose = input(f"{BOLD}Choose (1-4): {RESET}").strip()
+
+    # Kung ang pinili ay 1, 2, o 3, papasok sa Lesson Menu
+    if choose in ["1", "2", "3"]:
+
+        # yung mga prelims midterms tsaka finals
+        if choose == "1":
+            term_name = "PRELIMS"
+        elif choose == "2":
+            term_name = "MIDTERMS"
+        else:
+            term_name = "FINALS"
+
+        lesson_running = True
+        while lesson_running:
+            # === PANGALAWANG MENU: LESSON 1-5 SELECTION ===
+            print("\n" + "=" * 50)
+            print(f"      {BOLD}{CYAN}{term_name} - CHOOSE LESSON{RESET}")
+            print("=" * 50)
+            print(f"{BOLD}{GREEN}[1] Lesson 1")
+            print("[2] Lesson 2")
+            print("[3] Lesson 3")
+            print(f"[4] Lesson 4{RESET}")
+            print(f"{RED}[5] Back{RESET}")
+            print(f"{CYAN}-{RESET}" * 50)
+
+            lesson_choice = input(f"{BOLD}Choose Lesson {term_name} (1-5): {RESET}").strip()
+
+            # Para bumalik sa Prelims/Midterms/Finals menu
+            if lesson_choice == "5":
+                lesson_running = False  # Hihinto ang inner loop at babalik sa Main Menu
+
+            # Para pumili ng lesson 1 to 4
+            elif lesson_choice in ["1", "2", "3", "4"]:
+                print(f"\n>>> {term_name} - LESSON {lesson_choice} <<<")
+
+                # ===========================
+                # PRELIMS LESSON
+                # ===========================
+                if choose == "1":
+                    if lesson_choice == "1":
+                        print(f"{CYAN}" + "=" * 100 + f"{RESET}")
+                        print(f"\n>>{BOLD} CHAPTER 1:{CYAN} Introduction to Programming{RESET}")
+                        print(f"{CYAN}" + "=" * 100 + f"{RESET}")
+                        #next
+                        print(f">> What is {CYAN}Programming Language?{RESET}")
+                        print(f"A {CYAN}programming language{RESET} is a special language that computers understand and use to perform tasks.")
+                        #next
+                        print(f"\n{CYAN}" + "-" * 100 + f"{RESET}")
+                        print(f"{BOLD}{CYAN}=== COMMON PROGRAMMING LANGUAGES ==={RESET}")
+                        print(f"{GREEN}[•]{RESET} {BOLD}Python{RESET}      = Easy to learn and read. Great for beginners, data science, and automation.")
+                        print(f"{GREEN}[•]{RESET} {BOLD}C / C++{RESET}     = High performance and efficient. Used in system programming, games, and applications.")
+                        print(f"{GREEN}[•]{RESET} {BOLD}PHP{RESET}         = Used for web development. Works well with databases and server-side scripting.")
+                        print(f"{GREEN}[•]{RESET} {BOLD}Java{RESET}        = Platform-independent and widely used. Great for apps and systems.")
+                        print(f"{GREEN}[•]{RESET} {BOLD}JavaScript{RESET}  = The language of the web. Adds interactivity to websites.")
+                        print(f"{GREEN}[•]{RESET} {BOLD}Ruby{RESET}        = Known for simplicity and productivity. Used in web development.")
+                        print(f"{CYAN}" + "-" * 100+ f"{RESET}")
+                        #next
+                        print(f"{BOLD}{YELLOW}" + "WHAT IS PYTHON PROGRAMMING".center(60) + f"{RESET}")
+                        print(f"{BOLD}{GREEN}Python{RESET} is a widely-used programming language that was created by {BOLD}{CYAN}Guido van Rossum{RESET} in {BOLD}{GREEN}1991{RESET}.")
+                        print(f"A {BOLD}{GREEN}Dutch software engineer{RESET} best known for creating the Python programming language in {BOLD}{GREEN}1991{RESET}.")
+                        print(f"He designed Python with the goal of making programming {GREEN}simple{RESET}, {GREEN}readable{RESET}, and {GREEN}easy to learn{RESET} while remaining {BOLD}{GREEN}powerful enough for professional software development{RESET}.")
+                        print(f"{CYAN}" + "-" * 100 + f"{RESET}")
+                        #next
+                        print(f"\n{BOLD}{YELLOW}" + "WHAT DO YOU NEED TO START PYTHON PROGRAMMING ?".center(62) + f"{RESET}")
+                        print(f"\n{BOLD}{CYAN}>> PROFESSIONAL IDES / CODE EDITORS{RESET}")
+                        print(f"  {YELLOW}[•]{RESET} PyCharm (by JetBrains)")
+                        print(f"  {YELLOW}[•]{RESET} VS Code (Visual Studio Code)")
+                        print(f"  {YELLOW}[•]{RESET} Jupyter Notebook / JupyterLab")
+                    elif lesson_choice == "2":
+                        print(f"{CYAN}" + "=" * 100 + f"{RESET}")
+                        print(f"{BOLD}{CYAN}>> CHAPTER 2: Python Basic Syntax{RESET}")
+                        print(f"{CYAN}" + "=" * 100 + f"{RESET}")
+                        print(f"\nWHAT IS {BOLD}{CYAN}PYTHON SYNTAX{RESET}")
+                        print(f"{BOLD}{YELLOW}Syntax{RESET} refers to the set of rules that tells us how to correctly write a program in Python.")
+                        print(f"{CYAN}" + "-" * 100 + f"{RESET}")
+                        #1 PYTHON IS CASE-SENSITIVE
+                        print(f"{BOLD}{CYAN}" + "PYTHON SYNTAX".center(60) + f"{RESET}")
+                        print(f"{BOLD}1. Python is Case-Sensitive{RESET}")
+                        print("Python treats uppercase and lowercase letters differently.")
+                        print(f"  {BOLD}{GREEN}[CORRECT]{RESET}")
+                        print(f"    {CYAN}name{RESET} = {YELLOW}\"John\"{RESET}      {GREEN}<-- Create variable name{RESET}")
+                        print(f"    {GREEN}print{RESET}({CYAN}name{RESET})        {GREEN}<-- Print the value of name{RESET}")
+                        print(f"  {BOLD}{RED}[INCORRECT]{RESET}")
+                        print(f"    {CYAN}name{RESET} = {YELLOW}\"John\"{RESET}")
+                        print(f"    {GREEN}print{RESET}({RED}Name{RESET})       {RED}<-- Error! Name is not the same as name.{RESET}")
+                        print(f"    {RED}[!] Python is case-sensitive.{RESET}")
+                        #2 INDENTATION
+                        print(f"{BOLD}2. Indentation{RESET}")
+                        print("Unlike other programming languages, Python uses indentation (spaces) to define blocks of code.")
+                        print(f"  {BOLD}{GREEN}[CORRECT]{RESET}")
+                        print(f"    {CYAN}age{RESET} = {YELLOW}18{RESET}           {GREEN}<-- Assign value to variable{RESET}")
+                        print(f"    {MAGENTA}if{RESET} {CYAN}age{RESET} >= {YELLOW}18{RESET}:      {GREEN}<-- Check condition{RESET}")
+                        print(f"        {GREEN}print{RESET}({YELLOW}\"Adult\"{RESET}) {GREEN}<-- Indented (inside the block){RESET}")
+                        print(f"  {BOLD}{RED}[INCORRECT]{RESET}")
+                        print(f"    {CYAN}age{RESET} = {YELLOW}18{RESET}")
+                        print(f"    {MAGENTA}if{RESET} {CYAN}age{RESET} >= {YELLOW}18{RESET}:")
+                        print(f"    {GREEN}print{RESET}({YELLOW}\"Adult\"{RESET})     {RED}<-- Not indented (outside the block){RESET}")
+                        print(f"\n{CYAN}" + "-" * 100 + f"{RESET}")
+                        #printing output
+                        print(f"\n{CYAN}" + "=" * 20 + f"{RESET}")
+                        print(f"{BOLD}{YELLOW}" + "[Next Page]-->" + f"{RESET}")
+                        print(f"{CYAN}" + "=" * 20 + f"{RESET}")
+                        print(f"{BOLD}{CYAN}" + "PRINTING OUTPUT".center(60) + f"{RESET}")
+                        print(f"\n{BOLD}{CYAN}PRINT STATEMENT{RESET}")
+                        print(f"The {BOLD}print(){RESET} function displays information on the screen.")
+                        print(f"\n{BOLD}Syntax:{RESET}")
+                        print(f"{BOLD}{CYAN}print(value){RESET}")
+                        print(f"\n  {BOLD}print{RESET} – the function that displays output.")
+                        print(f"  {BOLD}(){RESET}    – parentheses that contain the information to be displayed.")
+                        print(f"  {BOLD}value{RESET} – the text, number, variable, or expression you want to show.")
+                        print(f"\n{CYAN}" + "-" * 100 + f"{RESET}")
+                        #printing numbers
+                        print(f"\n{CYAN}" + "=" * 20 + f"{RESET}")
+                        print(f"{BOLD}{YELLOW}" + "[Next Page]-->" + f"{RESET}")
+                        print(f"{CYAN}" + "=" * 20 + f"{RESET}")
+                        print(f"{BOLD}{CYAN}" + "PRINTING NUMBERS".center(60) + f"{RESET}")
+                        print(f"You can {BOLD}print numbers{RESET} directly without quotation marks.")
+                        print(f"\n  {BOLD}{GREEN}[CORRECT]{RESET}")
+                        print(f"    {GREEN}print{RESET}({YELLOW}100{RESET})")
+                        print(f"    {GREEN}print{RESET}({YELLOW}25.5{RESET})")
+                        print(f"    {GREEN}--> OUTPUT:{RESET} 100, 25.5")
+                        print(f"    {GREEN}Numbers (int, float):{RESET} Numbers are used without quotes.")
+                        print(f"    {GREEN}These are treated as numbers by Python.{RESET}")
+                        print(f"    {BOLD}{CYAN}[ALSO CORRECT - DIFFERENT DATA TYPE]{RESET}")
+                        print(f"    {GREEN}print{RESET}({CYAN}\"100\"{RESET})")
+                        print(f"    {GREEN}print{RESET}({CYAN}\"25.5\"{RESET})")
+                        print(f"    {CYAN}--> OUTPUT:{RESET} 100, 25.5")
+                        print(f"    {CYAN}Strings (str):{RESET} Values inside quotes are text (strings).")
+                        print(f"    {GREEN}Output looks the same, but they are treated as text (strings) in Python{RESET}")
+                        print(f"\n{CYAN}" + "-" * 100 + f"{RESET}")
+                        #python comments
+                        print(f"\n{CYAN}" + "=" * 20 + f"{RESET}")
+                        print(f"{BOLD}{YELLOW}" + "[Next Page]-->" + f"{RESET}")
+                        print(f"{CYAN}" + "=" * 20 + f"{RESET}")
+                        print(f"{BOLD}{CYAN}" + "PYTHON COMMENTS".center(60) + f"{RESET}")
+                        print(f"Comments are {BOLD}ignored{RESET} by Python.")
+                        print(f"They are {BOLD}used to explain the code{RESET}.")
+                        print(f"\n  {BOLD}{GREEN}[SINGLE-LINE COMMENT]{RESET}")
+                        print(f"    {GREEN}# This is a comment{RESET}")
+                        print(f"    {GREEN}print{RESET}({YELLOW}\"Hello\"{RESET})")
+                        print(f"    Uses the hash symbol {BOLD}#{RESET}. Comment continues until the end of the line.")
+                        print(f"    {BOLD}{GREEN}Used for:{RESET}")
+                        print("     Short explanations")
+                        print("     Disabling a line of code")
+                        print("     Quick notes")
+                        print(f"\n  {BOLD}{CYAN}[MULTI-LINE COMMENT]{RESET}")
+                        print(f"    {CYAN}\"\"\"{RESET}")
+                        print(f"    {CYAN}This is")
+                        print(f"    a multi-line")
+                        print(f"    comment.{RESET}")
+                        print(f"    {CYAN}\"\"\"{RESET}")
+                        print(f"    {GREEN}print{RESET}({YELLOW}\"Hello\"{RESET})")
+                        print(f"    Uses triple quotes {BOLD}\"\"\"{RESET}. Comment continues until the closing {BOLD}\"\"\"{RESET}.")
+                        print(f"    {BOLD}{CYAN}Used for:{RESET} Longer explanations, Describing functions, Adding documentation")
+                        print(f"    Longer explanations")
+                        print("    Describing functions")
+                        print("    Adding documentation")
+                        print(f"    {BOLD}{YELLOW}Note:{RESET} The code inside triple quotes is ignored by Python.")
+                        print(f"\n{CYAN}" + "-" * 100 + f"{RESET}")
+                        #variables
+                        print(f"\n{CYAN}" + "=" * 20 + f"{RESET}")
+                        print(f"{BOLD}{YELLOW}" + "[Next Page]-->" + f"{RESET}")
+                        print(f"{CYAN}" + "=" * 20 + f"{RESET}")
+                        print(f"{BOLD}{CYAN}" + "VARIABLES, CONSTANTS, AND DATA TYPES IN PYTHON".center(66) + f"{RESET}")
+                        print(f"\n{BOLD}{CYAN}1. WHAT IS A VARIABLE?{RESET}")
+                        print(f"A {BOLD}variable{RESET} is a named {BOLD}storage location used to keep data in a program{RESET}.")
+                        print("The value of a variable can change while the program is running.")
+                        print(f"Example: {BOLD}a, b, c, age, name{RESET}")
+                        print(f"  {CYAN}[age]{RESET}  --> {YELLOW}20{RESET}")
+                        print(f"  {GREEN}[name]{RESET} --> {YELLOW}\"John\"{RESET}")
+                        print(f"\n{CYAN}" + "-" * 100 + f"{RESET}")
+                        #next page
+
+                        print(f"\n{CYAN}" + "=" * 20 + f"{RESET}")
+                        print(f"{BOLD}{YELLOW}" + "[Next Page]-->" + f"{RESET}")
+                        print(f"{CYAN}" + "=" * 20 + f"{RESET}")
+                        print(f"\n{BOLD}{CYAN}VARIABLE NAMING RULES:{RESET}")
+                        print(f"A variable can have a {BOLD}short name{RESET} (like x and y) or a more {BOLD}descriptive name{RESET} (age, carname, total_volume).")
+                        print(f"  {BOLD}{MAGENTA}[Short Names]{RESET}       Quick to type; often used in simple programs or inside loops.")
+                        print(f"                      Examples: {MAGENTA}x, y, i, j, n, temp{RESET}")
+                        print(f"  {BOLD}{GREEN}[Descriptive Names]{RESET} Clearly explain what the variable stores; easier to read and understand.")
+                        print(f"                      Examples: {GREEN}age, carname, total_volume, student_score{RESET}")
+                        print(f"  {BOLD}{CYAN}Remember:{RESET} Both short and descriptive names are valid. Choose what makes code clear and easy to understand.")
+                        print(f"\n{CYAN}" + "-" * 100 + f"{RESET}")
+                        #next page
+
+                        print(f"\n{CYAN}" + "=" * 20 + f"{RESET}")
+                        print(f"{BOLD}{YELLOW}" + "[Next Page]-->" + f"{RESET}")
+                        print(f"{CYAN}" + "=" * 20 + f"{RESET}")
+                        print(f"\n  {BOLD}{GREEN}* A variable name must start with a letter or the underscore character.{RESET}")
+                        print(f"    Examples: {GREEN}age = 20{RESET}, {GREEN}_value = 100{RESET}, {GREEN}total = 50{RESET}")
+                        print(f"    {YELLOW}Tip:{RESET} After the first character, you can use letters, numbers, and underscores.")
+                        print(f"\n  {BOLD}{GREEN}* A variable name must start with a letter or the underscore character.{RESET}")
+                        print(f"    Examples: {GREEN}age = 20{RESET}, {GREEN}_value = 100{RESET}, {GREEN}total = 50{RESET}")
+                        print(f"    {YELLOW}Tip:{RESET} After the first character, you can use letters, numbers, and underscores.")
+                        print(f"\n  {BOLD}{RED}* A variable name cannot start with a number.{RESET}")
+                        print(f"    Examples: {RED}1stValue = 10{RESET}, {RED}2total = 30{RESET}, {RED}123name = \"John\"{RESET}")
+                        print(f"    {RED}Why?{RESET} Python won't know if it's a variable or a number!")
+                        print(f"\n{CYAN}" + "-" * 100 + f"{RESET}")
+                        #next page
+
+                        print(f"\n{CYAN}" + "=" * 20 + f"{RESET}")
+                        print(f"{BOLD}{YELLOW}" + "[Next Page]-->" + f"{RESET}")
+                        print(f"{CYAN}" + "=" * 20 + f"{RESET}")
+                        print(f"\n  {BOLD}* Variable names are case-sensitive ({BOLD}age{RESET} and {BOLD}AGE{RESET} are two different variables).")
+                        print(f"    {GREEN}age = 18{RESET}  =  {MAGENTA}AGE = 25{RESET}")
+                        print(f"\n{CYAN}" + "-" * 100 + f"{RESET}")
+                        #next page
+
+                        print(f"\n{CYAN}" + "=" * 20 + f"{RESET}")
+                        print(f"{BOLD}{YELLOW}" + "[Next Page]-->" + f"{RESET}")
+                        print(f"{CYAN}" + "=" * 20 + f"{RESET}")
+                        print(f"\n  {BOLD}{GREEN}[GOOD]{RESET}      {GREEN}number, NUMBER, bread, spam23, _speed{RESET}")
+                        print(f"              Start with a letter or underscore; can contain letters, numbers, and underscores.")
+                        print(f"  {BOLD}{RED}[BAD]{RESET}       {RED}1number, #bread, var.12, space name, @value{RESET}")
+                        print(f"              Cannot start with a number or contain spaces/special characters (! @ # $ % etc.).")
+                        print(f"  {BOLD}{CYAN}[DIFFERENT]{RESET} {CYAN}number = 10{RESET} | {CYAN}Number = 20{RESET} | {CYAN}NUMBER = 30{RESET} (Case-sensitive)")
+
+                    elif lesson_choice == "3":
+                        print(f"\n{BOLD}{CYAN}" + "=" * 64 + f"{RESET}")
+                        print(f"{BOLD}{CYAN}" + "CHAPTER 3: ARITHMETIC OPERATORS AND EXPRESSIONS".center(64) + f"{RESET}")
+                        print(f"{BOLD}{CYAN}" + "=" * 64 + f"{RESET}")
+
+                        print(f"\n{BOLD}{CYAN}WHAT ARE ARITHMETIC OPERATORS?{RESET}")
+                        print(f"{BOLD}Arithmetic operators{RESET} are symbols used to perform mathematical calculations on numbers.")
+                        print("They work the same way as the operators used in everyday mathematics.")
+
+                        print(f"\n{BOLD}{CYAN}PYTHON ARITHMETIC OPERATORS{RESET}")
+                        print(f"  {BOLD}{CYAN}+  Addition{RESET}         - Adds two values.                       | {YELLOW}5 + 3{RESET}   = {BOLD}{CYAN}8{RESET}")
+                        print(f"  {BOLD}{CYAN}-  Subtraction{RESET}      - Subtracts the second from the first.   | {YELLOW}10 - 4{RESET}  = {BOLD}{CYAN}6{RESET}")
+                        print(f"  {BOLD}{CYAN}*  Multiplication{RESET}   - Multiplies two values.                 | {YELLOW}7 * 2{RESET}   = {BOLD}{CYAN}14{RESET}")
+                        print(f"  {BOLD}{CYAN}/  Division (float){RESET} - Divides two values; returns a decimal. | {YELLOW}15 / 3{RESET}  = {BOLD}{CYAN}5.0{RESET}")
+                        print(f"  {BOLD}{CYAN}// Floor Division{RESET}   - Divides; returns whole number part.    | {YELLOW}17 // 3{RESET} = {BOLD}{CYAN}5{RESET}")
+                        print(f"  {BOLD}{CYAN}%  Modulus{RESET}          - Returns the remainder of division.     | {YELLOW}10 % 3{RESET}  = {BOLD}{CYAN}1{RESET}")
+                        print(f"  {BOLD}{CYAN}** Exponentiation{RESET}   - Raises first value to second's power.  | {YELLOW}2 ** 3{RESET}  = {BOLD}{CYAN}8{RESET}")
+
+                        print(f"\n{BOLD}{CYAN}EXPRESSIONS IN PYTHON{RESET}")
+                        print(f"An {BOLD}expression{RESET} is a combination of values, variables, and operators that evaluates to a result.")
+                        print(f"\n  {BOLD}{CYAN}PYTHON EXAMPLE: ADD TWO NUMBERS{RESET}")
+                        print(f"  {BOLD}Python Code:{RESET}")
+                        print(f"    {CYAN}a{RESET} = {YELLOW}10{RESET}                      {GREEN}# first number{RESET}")
+                        print(f"    {CYAN}b{RESET} = {YELLOW}5{RESET}                       {GREEN}# second number{RESET}")
+                        print(f"    {CYAN}result{RESET} = {CYAN}a{RESET} + {CYAN}b{RESET}              {GREEN}# add the numbers{RESET}")
+                        print(f"    {GREEN}print{RESET}({YELLOW}\"The result is:\"{RESET} , result) {GREEN}# display the result{RESET}")
+                        print(f"\n  {BOLD}{GREEN}Output:{RESET}")
+                        print(f"    10 + 5 = 15")
+                        print(f"    {BOLD}{GREEN}The result is: 15{RESET}")
+
+                    elif lesson_choice == "4":
+                        print(f"\n{BOLD}{CYAN}" + "=" * 60 + f"{RESET}")
+                        print(f"{BOLD}{CYAN}" + "CHAPTER 4: BASIC INPUT AND OUTPUT IN PYTHON".center(60) + f"{RESET}")
+                        print(f"{BOLD}{CYAN}" + "=" * 60 + f"{RESET}")
+                        #accepting
+                        print(f"\n{BOLD}{CYAN}>=== ACCEPTING USER INPUT ===<{RESET}")
+                        print("  * Purpose of input in programming")
+                        print("  * Real-life analogies (e.g., asking for a user's name and responding)")
+
+                        print(f"\n  {BOLD}Example:{RESET}")
+                        print(f"    {CYAN}name{RESET} = {YELLOW}input{RESET}({GREEN}\"Enter your name: \"{RESET})")
+                        print(f"    {CYAN}age{RESET}  = {YELLOW}input{RESET}({GREEN}\"Enter your age: \"{RESET})")
+                        print(f"  * Using {BOLD}input(){RESET} function")
+                        print(f"  * Syntax: {BOLD}variable = input(\"Prompt message: \"){RESET}")
+                        print(f"  * All input is {BOLD}string{RESET} type by {BOLD}default{RESET}")
+                        #formatting
+                        print(f"\n{BOLD}{CYAN}>=== FORMATTING OUTPUT ===<{RESET}")
+                        print(f"Using comma {BOLD},{RESET} in {BOLD}print(){RESET}:")
+                        print(f"\n  {BOLD}{CYAN}PYTHON INPUT - GETTING USER INPUT AND DISPLAYING OUTPUT{RESET}")
+                        print(f"    {CYAN}name{RESET} = {YELLOW}input{RESET}({GREEN}\"Enter your name: \"{RESET})")
+                        print(f"    {CYAN}age{RESET}  = {YELLOW}input{RESET}({GREEN}\"Enter your age: \"{RESET})")
+                        print(f"    {YELLOW}print{RESET}({GREEN}\"Name: \"{RESET}, {CYAN}name{RESET})")
+                        print(f"    {YELLOW}print{RESET}({GREEN}\"Age: \"{RESET}, {CYAN}age{RESET})")
+                        #converting
+                        print(f"\n{BOLD}{CYAN}>=== CONVERTING INPUT TO OTHER DATA TYPES ===<{RESET}")
+                        print(f"{BOLD}B. Float Input (for decimal numbers){RESET}")
+                        print(f"\n  {BOLD}{CYAN}PYTHON CODE{RESET}")
+                        print(f"    {CYAN}grade{RESET} = {YELLOW}float{RESET}({GREEN}input{RESET}({GREEN}\"Enter your grade: \"{RESET}))")
+                        print(f"    {YELLOW}print{RESET}({GREEN}f\"Your grade is {{{RESET}{CYAN}grade{RESET}{GREEN}}}\"{RESET})")
+                        #C
+                        print(f"\n{BOLD}C. Boolean Input (True or False using conditions){RESET}")
+                        print(f"\n  {BOLD}{CYAN}PYTHON CODE{RESET}")
+                        print(f"    {CYAN}answer{RESET} = {YELLOW}input{RESET}({GREEN}\"Are you a student? (yes/no): \"{RESET})")
+                        print(f"    {CYAN}is_student{RESET} = answer.{YELLOW}lower{RESET}() == {GREEN}\"yes\"{RESET}")
+                        print(f"    {YELLOW}print{RESET}({GREEN}\"Student status:\"{RESET}, {CYAN}is_student{RESET})")
+                        print(f"\n{BOLD}{CYAN}Example Program (Combining All){RESET}")
+
+                        print(f"\n  {BOLD}{CYAN}PYTHON CODE{RESET}")
+                        print(f"    {CYAN}name{RESET}  = {YELLOW}input{RESET}({GREEN}\"Enter your name: \"{RESET})")
+                        print(f"    {CYAN}age{RESET}   = {YELLOW}int{RESET}({YELLOW}input{RESET}({GREEN}\"Enter your age: \"{RESET}))")
+                        print(f"    {CYAN}grade{RESET} = {YELLOW}float{RESET}({YELLOW}input{RESET}({GREEN}\"Enter your final grade: \"{RESET}))")
+                        print(f"    {YELLOW}print{RESET}({GREEN}f\"Student: {{{RESET}{CYAN}name{RESET}{GREEN}}}, Age: {{{RESET}{CYAN}age{RESET}{GREEN}}}, Final Grade: {{{RESET}{CYAN}grade{RESET}{GREEN}}}\"{RESET})")
+                # ===========================
+                # MIDTERMS LESSON
+                # ===========================
+                elif choose == "2":
+
+                    if lesson_choice == "1":
+                        print(f"\n{BOLD}{CYAN}" + "=" * 60 + f"{RESET}")
+                        print(f"{BOLD}" + "MIDTERM".center(60) + f"{RESET}")
+                        print(f"{BOLD}{CYAN}" + "CONDITIONAL STATEMENTS IN PYTHON".center(60) + f"{RESET}")
+                        print(f"{BOLD}{CYAN}" + "=" * 60 + f"{RESET}")
+                        #print("2. Introduction to Conditional Statements")
+                        print(f"\n{BOLD}{CYAN}2. Introduction to Conditional Statements{RESET}")
+                        print(f"A {BOLD}conditional statement{RESET} allows a program to make decisions based on whether a condition is {BOLD}{GREEN}True{RESET} or {BOLD}{RED}False{RESET}.")
+
+                        print(f"\n  {BOLD}{CYAN}Basic Structure:{RESET}")
+                        print(f"    {YELLOW}if{RESET} {CYAN}condition{RESET}:")
+                        print(f"        {GREEN}statement{RESET}")
+                        print(f"    * {BOLD}{MAGENTA}if{RESET}:        The {BOLD}if{RESET} keyword starts the conditional statement.")
+                        print(f"    * {BOLD}{YELLOW}condition{RESET}: The {BOLD}condition{RESET} is evaluated. If it is {GREEN}True{RESET}, the indented statement is executed.")
+                        print(f"    * {BOLD}{GREEN}statement{RESET}: The {BOLD}statement{RESET} is the code that runs when the condition is {GREEN}True{RESET}.")
+                        print(f"\n{CYAN}" + "-" * 50 + f"{RESET}")
+
+                        print(f"\n  {BOLD}{CYAN}Example:{RESET}")
+                        print(f"    {CYAN}age{RESET} = {YELLOW}18{RESET}")
+                        print(f"    {MAGENTA}if{RESET} {CYAN}age{RESET} >= {YELLOW}18{RESET}:")
+                        print(f"        {GREEN}print{RESET}({YELLOW}\"You are an adult.\"{RESET})")
+                        print(f"    {BOLD}Output when run:{RESET}")
+                        print("      You are an adult.")
+
+                        print(f"\n{CYAN}" + "-" * 50 + f"{RESET}")
+
+                        print(f"\n  {BOLD}{CYAN}In simple terms...{RESET}")
+                        print("    The program checks the condition.")
+                        print(f"    If {BOLD}{GREEN}True{RESET}, it does something.")
+                        print(f"    If {BOLD}{RED}False{RESET}, it does nothing (or something else).")
+                        #print("3. Relational Operators")
+                        print(f"\n{CYAN}" + "=" * 20 + f"{RESET}")
+                        print(f"{BOLD}{YELLOW}" + "[Next Page]-->" + f"{RESET}")
+                        print(f"{CYAN}" + "=" * 20 + f"{RESET}")
+                        print(f"\n{BOLD}{CYAN}" + "=" * 50 + f"{RESET}")
+                        print(f"{BOLD}{CYAN}" + "Relational Operators".center(50) + f"{RESET}")
+                        print(f"{BOLD}{CYAN}" + "=" * 50 + f"{RESET}")
+                        #print("4. The IF Statement")
+                        print(f"\n{CYAN}" + "=" * 20 + f"{RESET}")
+                        print(f"{BOLD}{YELLOW}" + "[Next Page]-->" + f"{RESET}")
+                        print(f"{CYAN}" + "=" * 20 + f"{RESET}")
+                        print(f"\n{BOLD}{CYAN}" + "=" * 50 + f"{RESET}")
+                        print(f"{BOLD}{CYAN}" + f"The IF Statement".center(50) + f"{RESET}")
+                        print(f"{BOLD}{CYAN}" + "=" * 50 + f"{RESET}")
+                        #print("5. The if-else Statement")
+                        print(f"\n{CYAN}" + "=" * 20 + f"{RESET}")
+                        print(f"{BOLD}{YELLOW}" + "[Next Page]-->" + f"{RESET}")
+                        print(f"{CYAN}" + "=" * 20 + f"{RESET}")
+                        print(f"\n{BOLD}{CYAN}" + "=" * 50 + f"{RESET}")
+                        print(f"{BOLD}{CYAN}" + f"The if-else Statement".center(50) + f"{RESET}")
+                        print(f"{BOLD}{CYAN}" + "=" * 50 + f"{RESET}")
+                        #print("6. The if-elif-else Statement")
+                        print(f"\n{CYAN}" + "=" * 20 + f"{RESET}")
+                        print(f"{BOLD}{YELLOW}" + "[Next Page]-->" + f"{RESET}")
+                        print(f"{CYAN}" + "=" * 20 + f"{RESET}")
+                        print(f"\n{BOLD}{CYAN}" + "=" * 50 + f"{RESET}")
+                        print(f"{BOLD}{CYAN}" + f"The if-elif-else Statement".center(50) + f"{RESET}")
+                        print(f"{BOLD}{CYAN}" + "=" * 50 + f"{RESET}")
+                        #print("Nested Condition in Python")
+                        print(f"\n{CYAN}" + "=" * 20 + f"{RESET}")
+                        print(f"{BOLD}{YELLOW}" + "[Next Page]-->" + f"{RESET}")
+                        print(f"{CYAN}" + "=" * 20 + f"{RESET}")
+                        print(f"\n{BOLD}{CYAN}" + "=" * 50 + f"{RESET}")
+                        print(f"{BOLD}{CYAN}" + f"Nested Condition in Python".center(50) + f"{RESET}")
+                        print(f"{BOLD}{CYAN}" + "=" * 50 + f"{RESET}")
+                        #LOGICAL OPERATOR
+                        print(f"\n{BOLD}{RED}" + "=" * 70 + f"{RESET}")
+                        print(f"{BOLD}{YELLOW}" + f"LOGICAL OPERERATOR".center(70) + f"{RESET}")
+                        print(f"{BOLD}{RED}" + "=" * 70 + f"{RESET}")
+                        print(f"\n{BOLD}{CYAN}" + "=" * 60 + f"{RESET}")
+                        print(f"{BOLD}PYTHON LESSON: {CYAN}LOGICAL OPERATORS{RESET}")
+                        print(f"{BOLD}{CYAN}" + "=" * 60 + f"{RESET}")
+                        print(f"\n{BOLD}Learning Objectives{RESET}")
+                        print(f"At the end of the lesson, students should be able to:")
+                        print(f"\n  {BOLD}{YELLOW}[1]{RESET}  Define logical operators in Python.")
+                        print(f"  {BOLD}{YELLOW}[2]{RESET}  Identify the three logical operators: {BOLD}{CYAN}and{RESET}, {BOLD}{CYAN}or{RESET}, and {BOLD}{CYAN}not{RESET}.")
+                        print(f"  {BOLD}{YELLOW}[3]{RESET}  Use logical operators with conditional statements.")
+                        print(f"  {BOLD}{YELLOW}[4]{RESET}  Combine multiple conditions in a Python program.")
+                        print(f"  {BOLD}{YELLOW}[5]{RESET}  Create simple real-life programs using logical operators.")
+
+                        print(f"\n{BOLD}{CYAN}" + "=" * 34 + f"{RESET}")
+                        print(f"{BOLD}{CYAN}==== What Are Logical Operators? ===={RESET}")
+                        print(f"{BOLD}{CYAN}" + "=" * 34 + f"{RESET}")
+                        print(f"{BOLD}Logical operators{RESET} are used to combine or reverse conditions in a Python program.")
+                        print(f"They are commonly used with {BOLD}{MAGENTA}if{RESET}, {BOLD}{MAGENTA}elif{RESET}, and {BOLD}{MAGENTA}else{RESET}.")
+
+                        print(f"\n  {BOLD}{CYAN}Python has three logical operators:{RESET}")
+                        print(f"    {BOLD}{CYAN}and{RESET} - Both conditions must be {GREEN}True{RESET}")
+                        print(f"    {BOLD}{CYAN}or{RESET}  - At least one condition must be {GREEN}True{RESET}")
+                        print(f"    {BOLD}{CYAN}not{RESET} - Reverses the result")
+
+                        print(f"\n  {BOLD}{CYAN}Example:{RESET}")
+                        print(f"    {CYAN}age{RESET} = {YELLOW}20{RESET}")
+                        print(f"    {MAGENTA}if{RESET} {CYAN}age{RESET} >= {YELLOW}18{RESET} {BOLD}{CYAN}and{RESET} {CYAN}age{RESET} <= {YELLOW}60{RESET}:")
+                        print(f"        {GREEN}print{RESET}({YELLOW}\"Allowed\"{RESET})")
+
+                        print(f"\n  {BOLD}{CYAN}Here, Python checks two conditions:{RESET}")
+                        print(f"    {BOLD}{CYAN}[1] age >= 18")
+                        print(f"    [2] age <= 60{RESET}")
+                        print(f"    Both must be True because we used {BOLD}{CYAN}and{RESET}.")
+                    elif lesson_choice == "2":
+                        print("\n>> Midterms Lesson 2: Logical Operator")
+                    elif lesson_choice == "3":
+                        print("WALA NA :))")
+                    elif lesson_choice == "4":
+                        print("WALA NA :))")
+                    elif lesson_choice == "5":
+                        print("WALA NA :))")
+                # ===========================
+                # FINALS LESSON
+                # ===========================
+                elif choose == "3":
+                    if lesson_choice == "1":
+                        print("\n>> Finals Lesson 1: Introduction to Iteration and Loops")
+                        print("\n>> Iteration means repeating a process. In programming, it means repeatedly executing a set of instructions. Each repetition is called an iteration.")
+                        print("\n>> Types of Loops in Python (for loop and while loop)")
+                        print("-- [for Loop: Repeats instructions for each item in a sequence.]")
+                        print("-- [while Loop: Repeats instructions while a condition is true.]")
+                    elif lesson_choice == "2":
+                        print("WALA NA :))")
+                    elif lesson_choice == "3":
+                        print("WALA NA :))")
+                    elif lesson_choice == "4":
+                        print("WALA NA :))")
+                    elif lesson_choice == "5":
+                        print("WALA NA :))")
+
+                input(f"\n{BOLD}Click {GREEN}ENTER{RESET}{BOLD} to choose {CYAN}lessons...{RESET}")
+
+            else:
+                print("\n[!] NGEK!! Invalid ang napili. JUST CHOOSE 1-5 LALA.")
+                input("PLS Enter to Continue...")
+
+    elif choose == "4":
+        print("\nMaraming salamat sa paggamit! Paalam.")
+        first_running = False  # Isasara ang buong programa
+
+    else:
+        print("\n[!] NGEK!! Invalid ang napili. JUST CHOOSE 1-4 LALA.")
+        input("Pindutin ang Enter para magpatuloy...")
